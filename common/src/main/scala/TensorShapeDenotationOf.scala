@@ -5,7 +5,7 @@ package org.emergentorder.compiletime
 /** Type-class used to materialize the singleton type of a [[TensorShapeDenotation]].
   *
   * This is useful to implicitly convert a type-level representation of a [[TensorShapeDenotation]]
-  * to a term representing the same [[TensorShapeDenotation]], for instance by using the [[shapeOf]]
+  * to a term representing the same [[TensorShapeDenotation]], for instance by using the [[org.emergentorder.io.kjaer.compiletime.shapeOf]]
   * method:
   *
   * {{{

@@ -85,6 +85,7 @@ lazy val proto = (projectMatrix in file("proto"))
      commonSettings,
      name := "onnx-scala-proto",
      scalacOptions ++= Seq("-Werror"),
+     scalacOptions += "-Wconf:msg=Unsupported type.*Not supported type in refinement:s",
      libraryDependencies += ("com.thesamet.scalapb" %% "scalapb-runtime" % scalapb.compiler.Version.scalapbVersion % "protobuf"),
      Compile / PB.targets := Seq(
        scalapb.gen(

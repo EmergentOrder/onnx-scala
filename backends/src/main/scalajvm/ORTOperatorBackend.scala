@@ -70,7 +70,7 @@ trait ORTOperatorBackend extends OpToONNXBytesConverter with AutoCloseable {
        tt: ValueOf[Tt],
        td: TensorShapeDenotationOf[Td],
        s: ShapeOf[S]
-   ): Tensor[T, Tuple3[Tt, Td, S]] = {
+   ): IO[Seq[InnerTensor[T, Tuple3[Tt, Td, S]]]] = {
       given CanEqual[Any, Any] = CanEqual.derived
       val inputs               = (inputNames zip input_tensor_values).toMap.asJava
       // TODO: More outputs / handle via ONNXSequence / ONNXMap
@@ -316,25 +316,37 @@ trait ORTOperatorBackend extends OpToONNXBytesConverter with AutoCloseable {
          // case x:Any => {println(x);  java.util.Collections.emptyMap[String, OnnxTensor]()}
       }
 
-      val tensArr: IO[Array[T]] = cats.effect.Resource
+      val tensArr: IO[Seq[Array[T]]] = cats.effect.Resource
          .make(IO.blocking { sess.run(inputs, outputs) })(outTens => IO.blocking { outTens.close })
          .use(outTens => {
-            val firstOut = outTens.get(0).asInstanceOf[OnnxTensor]
-            val shape    = firstOut.getInfo.getShape.map(_.toInt)
+            val allOutputs: Seq[OnnxTensor] = outTens.iterator.asScala.toSeq.map(_.getValue().asInstanceOf[OnnxTensor])
+            //val firstOut: OnnxTensor = allOutputs(0)
+            val shapes    = allOutputs.map(_.getInfo.getShape.map(_.toInt)).toSeq
 
-            require(shape sameElements shapeFromType.toSeq)
-            IO.blocking { getArrayFromOnnxTensor(firstOut) }
+            //println(firstOut)
+            val outArrays: Seq[Array[T]] = allOutputs.map(x => getArrayFromOnnxTensor(x))
+            //println("shape " + shapes(0))
+            //println("shape from type " + shapeFromType.toSeq(2))
+            //println(outArrays)
+            require(shapes(0) sameElements (shapeFromType.toSeq))
+            IO.blocking { outArrays }
          })
 
       // TODO: Denotations
-      val result: Tensor[T, Tuple3[Tt, Td, S]] = tensArr
-         .flatMap(x =>
-            Tensor(
-              IArray.unsafeFromArray(x),
-              tensorTypeDenotationFromType,
+      val result: IO[Seq[InnerTensor[T, (Tt, Td, S)]]] = tensArr
+         .flatMap(x => {
+             IO(x.map(y => 
+             //println(x)
+             (
+              IArray.unsafeFromArray(y),
+              (tensorTypeDenotationFromType,
               tensorShapeDenotationFromType,
               shapeFromType
+              )
             )
+          )
+        )
+         }
          )
       // result.flatMap(IO.println("Invoking run").as(_))
       result
@@ -355,7 +367,7 @@ trait ORTOperatorBackend extends OpToONNXBytesConverter with AutoCloseable {
        s: ShapeOf[S],
        tt: ValueOf[Tt],
        td: TensorShapeDenotationOf[Td]
-   ): Tensor[T, Tuple3[Tt, Td, S]] = {
+   ): IO[Seq[InnerTensor[T, Tuple3[Tt, Td, S]]]] = {
       // TODO: more outputs
       val output_node_names = List(inputs.size.toString)
 
@@ -389,7 +401,7 @@ trait ORTOperatorBackend extends OpToONNXBytesConverter with AutoCloseable {
       def res(
           opModelBytes: Array[Byte],
           inputTensorss: IO[Array[OnnxTensor]]
-      ): Tensor[T, Tuple3[Tt, Td, S]] = {
+      ): IO[Seq[InnerTensor[T, Tuple3[Tt, Td, S]]]] = {
          cats.effect.Resource
             .make(inputTensorss)(inTens => IO.blocking { inTens.map(_.close): Unit })
             .use(inTens =>
@@ -464,7 +476,7 @@ trait ORTOperatorBackend extends OpToONNXBytesConverter with AutoCloseable {
            inputNodeNames,
            opName,
            attrs
-         )
+         ).map(_.head)
       // Using unsafeRunSync here to restore eager evaluation
       // and avoid redundant op invocations in case user code refers to Tensors more than once
       val resultToReturn = result // result.memoize.unsafeRunSync()

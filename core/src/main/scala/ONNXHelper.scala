@@ -38,7 +38,7 @@ class ONNXHelper(val byteArray: Array[Byte]) {
 
    def onnxTensorProtoToArray(
        tensorProto: TensorProto
-   ): Option[Array[Byte]] | Array[Int] | (Array[Long] | Array[Float] | Array[Double]) = {
+   ): Array[Byte] | Array[Int] | Array[Long] | Array[Float] | Array[Double] = {
 
       // TODEFER: Get dim and type denotations, encode into types here
 
@@ -57,10 +57,10 @@ class ONNXHelper(val byteArray: Array[Byte]) {
 
       // TODO: asXBuffer then put
       // TODO: remove unneeded Option
-      val array = onnxDataType match {
+      val array: Array[Byte] | Array[Int] | Array[Long] | Array[Float] | Array[Double] = onnxDataType match {
          case TensProtoByte => {
             // Array[Byte]()
-            Some(rawData.toByteArray())
+            rawData.toByteArray()
          }
          case TensProtoShort => {
             tensorProto.int32Data.toArray
@@ -175,7 +175,7 @@ class ONNXHelper(val byteArray: Array[Byte]) {
      (
          String,
          String,
-         Option[Array[Byte]] | Array[Int] | (Array[Long] | Array[Float] | Array[Double]),
+         Array[Byte] | Array[Int] | Array[Long] | Array[Float] | Array[Double],
          Array[Int]
      )
    ] =

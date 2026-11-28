@@ -2,7 +2,7 @@
 import scala.sys.process.Process
 
 //TODO: drop back to LTS before publishing next release
-val scala3Version    = "3.10.1" //"3.8.2-RC3"
+val scala3Version    = "3.10.2-RC2" //"3.8.2-RC3"
 val scalaTestVersion = "3.2.20"
 
 scalaVersion := scala3Version
@@ -32,9 +32,9 @@ lazy val commonSettings = Seq(
   scalaVersion := scala3Version,
   resolvers += Resolver.mavenLocal,
   resolvers += "Sonatype OSS Snapshots" at "https://s01.oss.sonatype.org/content/repositories/snapshots",
-  updateOptions                               := updateOptions.value.withLatestSnapshots(false),
-  libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.36.2",
-  PB.protocVersion                            := "4.36.2",
+//  updateOptions                               := updateOptions.value.withLatestSnapshots(false),
+  libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.37.0-RC3",
+  PB.protocVersion                            := "4.37.0-RC3",
 //  (Test / parallelExecution) := false,
   scalacOptions ++= Seq(
     // "-new-syntax",
@@ -85,8 +85,7 @@ lazy val proto = (projectMatrix in file("proto"))
      commonSettings,
      name := "onnx-scala-proto",
      scalacOptions ++= Seq("-Werror"),
-     libraryDependencies += ("com.thesamet.scalapb" %% "scalapb-runtime" % scalapb.compiler.Version.scalapbVersion % "protobuf")
-        .exclude("org.scala-lang.modules", "scala-collection-compat_3"),
+     libraryDependencies += ("com.thesamet.scalapb" %% "scalapb-runtime" % scalapb.compiler.Version.scalapbVersion % "protobuf"),
      Compile / PB.targets := Seq(
        scalapb.gen(
          scala3Sources = true,
@@ -136,7 +135,7 @@ lazy val backends = (projectMatrix in file("backends"))
    .dependsOn(core)
    .settings(
      commonSettings,
-     scalacOptions ++= Seq("-Werror", "-language:strictEquality"), // , "-language:future"),
+     scalacOptions ++= Seq("-Werror"), //, "-language:strictEquality"), // , "-language:future"),
      name := "onnx-scala-backends",
      libraryDependencies ++= Seq(
        "org.typelevel"            %% "cats-effect-testing-scalatest" % "1.8.0" % Test,

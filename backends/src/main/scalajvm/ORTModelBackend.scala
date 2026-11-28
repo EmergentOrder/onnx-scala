@@ -51,7 +51,7 @@ class ORTModelBackend(onnxBytes: Array[Byte])
        tt: ValueOf[Tt],
        td: TensorShapeDenotationOf[Td],
        s: ShapeOf[S]
-   ): Tensor[T, Tuple3[Tt, Td, S]] = {
+   ): IO[Seq[InnerTensor[T, Tuple3[Tt, Td, S]]]] = {
 
       val size = inputs.size
       @annotation.nowarn

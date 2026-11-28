@@ -46,7 +46,7 @@ class ONNXScalaSpec extends AsyncFreeSpec with AsyncIOSpec with Matchers {
         "ImageNetClassification",
         "Batch" ##: "Class" ##: TSNil,
         1L #: 1000L #: SNil
-      ](Tuple(imageTens))
+      ](Tuple(imageTens)).map(_.head)
 
       // The output shape
       // and the highest probability (predicted) class

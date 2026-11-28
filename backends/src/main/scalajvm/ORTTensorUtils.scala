@@ -4,6 +4,7 @@ import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtUtil
 import ai.onnxruntime.TensorInfo.OnnxTensorType.*
+import org.emergentorder.onnx.Tensors.*
 
 import java.nio.*
 
@@ -12,16 +13,16 @@ import compiletime.asMatchable
 
 object ORTTensorUtils {
 
-   def getOnnxTensor[T](arr: IArray[T], shape: Array[Long], env: OrtEnvironment): OnnxTensor = {
-      arr(0).asMatchable match {
-         case _: Byte    => getTensorByte(arr.asInstanceOf[Array[Byte]], shape, env)
-         case _: Short   => getTensorShort(arr.asInstanceOf[Array[Short]], shape, env)
-         case _: Double  => getTensorDouble(arr.asInstanceOf[Array[Double]], shape, env)
-         case _: Float   => getTensorFloat(arr.asInstanceOf[Array[Float]], shape, env)
-         case _: Int     => getTensorInt(arr.asInstanceOf[Array[Int]], shape, env)
-         case _: Long    => getTensorLong(arr.asInstanceOf[Array[Long]], shape, env)
-         case _: Boolean => getTensorBoolean(arr.asInstanceOf[Array[Boolean]], shape, env)
-         case _: String  => getTensorString(arr.asInstanceOf[Array[String]], shape, env)
+   def getOnnxTensor[T <: Supported ](arr: IArray[T], shape: Array[Long], env: OrtEnvironment): OnnxTensor = {
+      arr.asMatchable match {
+         case arrB: Array[Byte]    => getTensorByte(arrB, shape, env)
+         case arrS: Array[Short]   => getTensorShort(arrS, shape, env)
+         case arrD: Array[Double]  => getTensorDouble(arrD, shape, env)
+         case arrF: Array[Float]   => getTensorFloat(arrF, shape, env)
+         case arrI: Array[Int]     => getTensorInt(arrI, shape, env)
+         case arrL: Array[Long]    => getTensorLong(arrL, shape, env)
+         case arrBool: Array[Boolean] => getTensorBoolean(arrBool, shape, env)
+         case arrS: Array[String]  => getTensorString(arrS, shape, env)
       }
    }
 
@@ -132,10 +133,10 @@ object ORTTensorUtils {
       }
    }
 
-   def getArrayFromOnnxTensor[T](value: OnnxTensor): Array[T] = {
+   def getArrayFromOnnxTensor[T <: org.emergentorder.onnx.Tensors.Supported](value: OnnxTensor): Array[T] = { 
       val dtype                = value.getInfo.onnxType
       given CanEqual[Any, Any] = CanEqual.derived
-      val arr                  = dtype.nn match {
+      val arr: Array[Float] | Array[Double] | Array[Int] | Array[Short] | Array[Long] | Array[Byte] | Array[Boolean]                 = dtype.nn match {
          // can't avoid null here, it comes from ORT
          case ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT => {
             value.getFloatBuffer.array()
@@ -164,9 +165,8 @@ object ORTTensorUtils {
 
             value.getByteBuffer.array().map(x => if x == 1 then true else false)
          }
-         case ONNX_TENSOR_ELEMENT_DATA_TYPE_STRING => ??? // TODO
-         case ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT8  => ??? // TODO, Newly supported in ORT Java 1.9.x
-         case ONNX_TENSOR_ELEMENT_DATA_TYPE_UNDEFINED | ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT16 |
+         case ONNX_TENSOR_ELEMENT_DATA_TYPE_STRING => ??? //TODO
+         case ONNX_TENSOR_ELEMENT_DATA_TYPE_UNDEFINED | ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT8 | ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT16 |
              ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT32 | ONNX_TENSOR_ELEMENT_DATA_TYPE_UINT64 |
              ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT16 | ONNX_TENSOR_ELEMENT_DATA_TYPE_COMPLEX64 |
              ONNX_TENSOR_ELEMENT_DATA_TYPE_COMPLEX128 | ONNX_TENSOR_ELEMENT_DATA_TYPE_BFLOAT16 |

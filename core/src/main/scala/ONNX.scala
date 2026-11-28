@@ -57,7 +57,7 @@ package object onnx {
           tt: ValueOf[Tt],
           td: TensorShapeDenotationOf[Td],
           s: ShapeOf[S]
-      ): Tensor[T, Tuple3[Tt, Td, S]]
+      ): cats.effect.IO[Seq[InnerTensor[T, Tuple3[Tt, Td, S]]]] 
    }
 
    // Not in the spec, allows access to params from within the loaded model
@@ -714,6 +714,7 @@ package object onnx {
    }
    // Missing in NDScala - P3
    // need a match type
+   /*
    trait GatherV13 extends Operator {
       def GatherV13[
           @sp T <: Byte | Short | Int | Long | BFloat16 | Float16 |
@@ -752,6 +753,7 @@ package object onnx {
          (callOp("Gather", allInputs, map))
       }
    }
+   */
 
    // Bug in ORT where the bias tensor C should be optional, but is in fact required
    // See: https://github.com/microsoft/onnxruntime/issues/6423
@@ -1165,6 +1167,7 @@ package object onnx {
       }
    }
 
+   /*
    trait PadV13 extends Operator {
       def PadV13[
           @sp T <: Byte | Short | Int | Long | BFloat16 | Float16 |
@@ -1200,6 +1203,7 @@ package object onnx {
          (callOp("Pad", allInputs, map))
       }
    }
+*/
 
    trait PowV15 extends Operator {
       def PowV15[
@@ -1737,6 +1741,7 @@ package object onnx {
       }
    }
 
+   /*
    // TODO P1: All 4 params must be 1D vectors of same size - to enforce
    // TODO P2: Constraints on axes / steps params
    trait SliceV13 extends Operator {
@@ -1792,7 +1797,7 @@ package object onnx {
          (callOp("Slice", allInputs, map))
       }
    }
-
+*/
    // From the spec : "The input does not need to explicitly be a 2D vector; rather, it will be coerced into one"
    // Here we require that it is 2D
    trait SoftmaxV13 extends Operator {
@@ -1943,6 +1948,7 @@ package object onnx {
       }
    }
 
+   /*
    trait TileV13 extends Operator {
       def TileV13[
           @sp T <: Byte | Short | Int | Long | BFloat16 | Float16 |
@@ -1966,6 +1972,7 @@ package object onnx {
          (callOp("Tile", allInputs, map))
       }
    }
+*/
 
    trait TransposeV13 extends Operator {
       def TransposeV13[
@@ -2221,6 +2228,8 @@ package object onnxruntime {
     }
   }
     */
+
+   /*
    // Bug in ORT here, it forces us to set shape as an input even though in the spec there are 0 inputs, it uses ConstantOfShape op instead
    trait ConstantV13 extends onnx.Operator {
       def ConstantV13[
@@ -2254,12 +2263,12 @@ package object onnxruntime {
            "value_strings" -> value_strings
          )
          val shapeArr             = IArray.from(s.value.toSeq.map(_.toLong))
-         val shapeSize: Dimension = shapeArr.size.asInstanceOf[Dimension]
+         val shapeSize: Dimension = shapeArr.size
          val allInputs            = Tuple(Tensor(shapeArr.map(_.toLong), shapeSize #: SNil))
          (callOp("Constant", allInputs, map))
       }
    }
-
+*/
    // TODO
    /*
   trait ConvIntegerV10 extends Operator {
@@ -4002,7 +4011,7 @@ package object onnxml {
           s: ShapeOf[S1]
       ): Tensor[Float, Tuple3[Tt1, Td1, S1]] = {
          val map: Map[String, Any] = Map("inputdimensions" -> inputdimensions)
-         val allInputs             = Tuple.fromArray(X.toArray).asInstanceOf[Tuple]
+         val allInputs             = Tuple.fromArray(X.toArray)
          (callOp("FeatureVectorizer", allInputs, map))
       }
    }

@@ -15,24 +15,23 @@ object ORTTensorUtils {
    def getOnnxTensor[T](arr: scala.Array[T], shape: scala.Array[Int]): OnnxTensor[T] = {
       arr match {
          case _thisArr: Array[Byte] =>
-            getTensorByte(thisArr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorByte(thisArr, shape)
          case thisArr: Array[Short] =>
-            getTensorShort(thisArr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorShort(thisArr, shape)
          case thisArr: Array[Double] =>
-            getTensorDouble(thisArr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorDouble(thisArr, shape)
          case thisArr: Array[Float] =>
-            getTensorFloat(thisArr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorFloat(thisArr, shape)
          case thisArr: Array[Int] =>
-            getTensorInt(thisAr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorInt(thisAr, shape)
          case thisArr: Array[Long] =>
-            getTensorLong(thisArr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorLong(thisArr, shape)
          case thisArr: Array[Boolean] =>
-            getTensorBoolean(thisArr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorBoolean(thisArr, shape)
          case thisArr: Array[String] =>
-            getTensorString(thisArr, shape).asInstanceOf[OnnxTensor[T]]
+            getTensorString(thisArr, shape)
          case _ =>
-            getTensorLong(arr.map(x => x.toString.toLong).toArray, shape)
-               .asInstanceOf[OnnxTensor[T]]
+            getTensorLong(arr.map(x => x.toString.toLong).toArray, shape) 
       }
    }
 
@@ -41,7 +40,6 @@ object ORTTensorUtils {
        shape: Array[Int]
    ): OnnxTensor[Byte] = {
       (new OnnxTensor(typedarray.byteArray2Int8Array(arr), shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[Byte]]
    }
 
    private def getTensorShort(
@@ -49,7 +47,6 @@ object ORTTensorUtils {
        shape: Array[Int]
    ): OnnxTensor[Short] = {
       (new OnnxTensor(typedarray.shortArray2Int16Array(arr), shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[Short]]
    }
 
    private def getTensorDouble(
@@ -57,12 +54,10 @@ object ORTTensorUtils {
        shape: Array[Int]
    ): OnnxTensor[Double] = {
       (new OnnxTensor(typedarray.doubleArray2Float64Array(arr), shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[Double]]
    }
 
    private def getTensorInt(arr: Array[Int], shape: Array[Int]): OnnxTensor[Int] = {
       (new OnnxTensor(typedarray.intArray2Int32Array(arr), shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[Int]]
    }
 
    private def getTensorLong(
@@ -70,7 +65,6 @@ object ORTTensorUtils {
        shape: Array[Int]
    ): OnnxTensor[Long] = {
       (new OnnxTensor("int64", arr.toJSArray, shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[Long]]
    }
 
    private def getTensorFloat(
@@ -78,7 +72,6 @@ object ORTTensorUtils {
        shape: Array[Int]
    ): OnnxTensor[Float] = {
       (new OnnxTensor(typedarray.floatArray2Float32Array(arr), shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[Float]]
    }
 
    private def getTensorString(
@@ -86,7 +79,6 @@ object ORTTensorUtils {
        shape: Array[Int]
    ): OnnxTensor[String] = {
       (new OnnxTensor("string", arr.toJSArray, shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[String]]
    }
 
    private def getTensorBoolean(
@@ -94,7 +86,6 @@ object ORTTensorUtils {
        shape: Array[Int]
    ): OnnxTensor[Boolean] = {
       (new OnnxTensor("bool", arr.toJSArray, shape.map(_.toDouble).toJSArray))
-         .asInstanceOf[OnnxTensor[Boolean]]
    }
 
    val ONNX_TENSOR_ELEMENT_DATA_TYPE_UNDEFINED  = 0

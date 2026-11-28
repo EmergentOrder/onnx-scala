@@ -35,7 +35,7 @@ class ORTOperatorBackendAll
 //    with CompressV11
     with ConcatV13
 //    with ConcatFromSequenceV11
-    with ConstantV13
+//    with ConstantV13
 //    with ConstantOfShapeV9
     with ConvV11
 //   with ConvIntegerV10
@@ -61,7 +61,7 @@ class ORTOperatorBackendAll
     with FlattenV13
     with FloorV13
 //    with GRUV7
-    with GatherV13
+//    with GatherV13
 //    with GatherElementsV11
 //    with GatherNDV11
     with GemmV13
@@ -119,7 +119,7 @@ class ORTOperatorBackendAll
 //    with OneHotEncoderV1 //ONNX ML, not tested in scoreboard
     with OrV7
     with PReluV16
-    with PadV13
+//    with PadV13
     with PowV15
 //    with QLinearConvV10
 //    with QLinearMatMulV10
@@ -170,7 +170,7 @@ class ORTOperatorBackendAll
     with SinV7
     with SinhV9
 //    with SizeV1
-    with SliceV13
+//    with SliceV13
 //    with SoftmaxV1
     with SoftmaxV13
 //    with SoftmaxCrossEntropyLossV12 //new in 1.7.0
@@ -189,7 +189,7 @@ class ORTOperatorBackendAll
     with TanhV13
 //    with TfIdfVectorizerV9
 //    with ThresholdedReluV10
-    with TileV13
+//    with TileV13
 //    with TopKV11 //Nice to have
     with TransposeV13
 //    with TreeEnsembleClassifierV1 //ONNX ML, not tested for in scoreboard

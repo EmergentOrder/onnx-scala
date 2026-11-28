@@ -46,7 +46,7 @@ class ONNXScalaBertTokenizerSpec extends AsyncFreeSpec with AsyncIOSpec with Mat
         "ImageNetClassification",
         "Batch" ##: "Class" ##: TSNil,
         6L #: SNil
-      ](Tuple(textTens))
+      ](Tuple(textTens)).map(_.head)
 
       // The output shape
       // and token values

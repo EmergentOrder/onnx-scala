@@ -19,12 +19,10 @@ ThisBuild / classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.ScalaLibr
 
 classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.ScalaLibrary
 
-
 ThisBuild / javacOptions ++= Seq(
   "-Xlint:deprecation",
   "-Werror"
 )
-
 
 lazy val commonSettings = Seq(
   organization := "org.emergentorder.onnx",
@@ -33,7 +31,7 @@ lazy val commonSettings = Seq(
   resolvers += Resolver.mavenLocal,
   resolvers += "Sonatype OSS Snapshots" at "https://s01.oss.sonatype.org/content/repositories/snapshots",
 //  updateOptions                               := updateOptions.value.withLatestSnapshots(false),
-  libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.37.0-RC3",
+  libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.37.0",
   PB.protocVersion                            := "4.37.0-RC3",
 //  (Test / parallelExecution) := false,
   scalacOptions ++= Seq(
@@ -47,8 +45,8 @@ lazy val commonSettings = Seq(
     "-preview",
     "-experimental",
 //    "-release:27",
-    "-rewrite", //Needed for protobuf generation
-    "-language:unsafeNulls", //Needed for protobuf generation
+    "-rewrite",              // Needed for protobuf generation
+    "-language:unsafeNulls", // Needed for protobuf generation
     "-source:future-migration",
     "-Yimplicit-to-given",
     "-Wunused:all",
@@ -136,7 +134,7 @@ lazy val backends = (projectMatrix in file("backends"))
    .dependsOn(core)
    .settings(
      commonSettings,
-     scalacOptions ++= Seq("-Werror"), //, "-language:strictEquality"), // , "-language:future"),
+     scalacOptions ++= Seq("-Werror"), // , "-language:strictEquality"), // , "-language:future"),
      name := "onnx-scala-backends",
      libraryDependencies ++= Seq(
        "org.typelevel"            %% "cats-effect-testing-scalatest" % "1.8.0" % Test,

@@ -1,4 +1,4 @@
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0-RC3")
+addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.1.0")
 //0.1.0-SNAPSHOT")
 excludeDependencies ++= Seq(
   ExclusionRule("com.thesamet.scalapb", "protoc-bridge_2.12"),

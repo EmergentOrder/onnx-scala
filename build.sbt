@@ -2,7 +2,7 @@
 import scala.sys.process.Process
 
 //TODO: drop back to LTS before publishing next release
-val scala3Version    = "3.10.2-RC2" //"3.8.2-RC3"
+val scala3Version    = "3.10.1" //"3.8.2-RC3"
 val scalaTestVersion = "3.2.20"
 
 scalaVersion := scala3Version
@@ -25,6 +25,7 @@ ThisBuild / javacOptions ++= Seq(
   "-Werror"
 )
 
+ThisBuild / semanticdbEnabled := true
 
 lazy val commonSettings = Seq(
   organization := "org.emergentorder.onnx",
@@ -33,8 +34,8 @@ lazy val commonSettings = Seq(
   resolvers += Resolver.mavenLocal,
   resolvers += "Sonatype OSS Snapshots" at "https://s01.oss.sonatype.org/content/repositories/snapshots",
 //  updateOptions                               := updateOptions.value.withLatestSnapshots(false),
-  libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.37.0-RC3",
-  PB.protocVersion                            := "4.37.0-RC3",
+  libraryDependencies += "com.google.protobuf" % "protobuf-java" % "4.37.1",
+  PB.protocVersion                            := "4.37.1",
 //  (Test / parallelExecution) := false,
   scalacOptions ++= Seq(
     // "-new-syntax",

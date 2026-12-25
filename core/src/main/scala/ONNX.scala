@@ -4,6 +4,8 @@ import org.emergentorder.compiletime.TensorShapeDenotation.Reverse
 import org.emergentorder.compiletime.*
 import org.emergentorder.onnx.Tensors.*
 
+import jdk.incubator.vector.Float16
+
 import scala.annotation.nowarn
 import scala.language.higherKinds
 import scala.reflect.Typeable
@@ -2046,7 +2048,7 @@ package object onnxruntime {
    trait ArgMaxV13 extends onnx.Operator {
       def ArgMaxV13[
           @sp T <: Byte | Short | Int | Long | onnx.BFloat16 |
-             onnx.Float16 | Float | Double,
+             Float16 | Float | Double,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape,
@@ -2084,7 +2086,7 @@ package object onnxruntime {
    trait ArgMinV13 extends onnx.Operator {
       def ArgMinV13[
           @sp T <: Byte | Short | Int | Long | onnx.BFloat16 |
-             onnx.Float16 | Float | Double,
+             Float16 | Float | Double,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape,
@@ -2146,7 +2148,7 @@ package object onnxruntime {
    trait ClipV13 extends onnx.Operator {
       def ClipV13[
           @sp T <: Byte | Short | Int | Long | onnx.BFloat16 |
-             onnx.Float16 | Float | Double: Typeable,
+             Float16 | Float | Double: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape
@@ -2552,7 +2554,7 @@ package object onnxruntime {
    trait GreaterOrEqualV16 extends onnx.Operator {
       def GreaterOrEqualV16[
           @sp T <: onnx.BFloat16 | Byte | Short | Int | Long |
-             onnx.Float16 | Float | Double,
+             Float16 | Float | Double,
           @sp T1 <: Boolean: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
@@ -2573,7 +2575,7 @@ package object onnxruntime {
    trait GreaterV13 extends onnx.Operator {
       def GreaterV13[
           @sp T <: Byte | Short | Int | Long | onnx.BFloat16 |
-             onnx.Float16 | Float | Double,
+             Float16 | Float | Double,
           @sp T1 <: Boolean: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
@@ -2718,7 +2720,7 @@ package object onnxruntime {
    trait LessOrEqualV16 extends onnx.Operator {
       def LessOrEqualV16[
           @sp T <: onnx.BFloat16 | Byte | Short | Int | Long |
-             onnx.Float16 | Float | Double,
+             Float16 | Float | Double,
           @sp T1 <: Boolean: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
@@ -2873,7 +2875,7 @@ package object onnxruntime {
    trait MaxV13 extends onnx.Operator {
       def MaxV13[
           @sp T <: Byte | Short | Int | Long | onnx.BFloat16 |
-             onnx.Float16 | Float | Double: Typeable,
+             Float16 | Float | Double: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape
@@ -2890,7 +2892,7 @@ package object onnxruntime {
 
    trait MeanV13 extends onnx.Operator {
       def MeanV13[
-          @sp T <: onnx.BFloat16 | onnx.Float16 | Float | Double: Typeable,
+          @sp T <: onnx.BFloat16 | Float16 | Float | Double: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape
@@ -2928,7 +2930,7 @@ package object onnxruntime {
    trait MinV13 extends onnx.Operator {
       def MinV13[
           @sp T <: Byte | Short | Int | Long | onnx.BFloat16 |
-             onnx.Float16 | Float | Double: Typeable,
+             Float16 | Float | Double: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape
@@ -2948,7 +2950,7 @@ package object onnxruntime {
    trait ModV13 extends onnx.Operator {
       def ModV13[
           @sp T <: Byte | Short | Int | Long | onnx.BFloat16 |
-             onnx.Float16 | Float | Double: Typeable,
+             Float16 | Float | Double: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape
@@ -3846,7 +3848,7 @@ package object onnxruntime {
 package object onnxruntimecontrib {
    trait InverseV1 extends onnx.Operator {
       def InverseV1[
-          @sp T <: onnx.Float16 | Float | Double: Typeable,
+          @sp T <: Float16 | Float | Double: Typeable,
           Tt <: TensorTypeDenotation,
           Td <: TensorShapeDenotation,
           S <: Shape

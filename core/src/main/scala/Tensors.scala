@@ -7,6 +7,7 @@ import org.emergentorder.compiletime.TensorShapeDenotation
 import org.emergentorder.io.kjaer.compiletime.Shape.*
 import org.emergentorder.io.kjaer.compiletime.*
 
+import jdk.incubator.vector.Float16
 import scala.compiletime.ops.long.*
 
 object Tensors {

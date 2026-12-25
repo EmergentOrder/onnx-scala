@@ -18,7 +18,6 @@ package org.emergentorder.onnx
 
 import java.lang.Math.pow
 import java.lang.{Float as JFloat}
-import scala.language.implicitConversions
 
 /** BFloat16 represents 16-bit floating-point values.
   *
@@ -207,7 +206,7 @@ object BFloat16 {
          //
          // in any of these cases it turns out m1 has the correct
          // exponent + mantissa bits set. what luck!
-         val m1 = Float16.round(m, 16)
+         val m1 = (m + 0x7fff + ((m >>> 16) & 1)) >>> 16
          val e1 = e + m1
          new BFloat16((s | e1).toShort)
       } else {

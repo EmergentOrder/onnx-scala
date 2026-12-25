@@ -35,9 +35,7 @@ sealed trait TensorShapeDenotation extends Product with Serializable {
 
 final case class ##:[+H <: DimensionDenotation, +T <: TensorShapeDenotation](head: H, tail: T)
     extends TensorShapeDenotation {
-   override def toString: String = head match {
-      case _ => s"$head ##: $tail"
-   }
+    override def toString: String = s"$head ##: $tail" 
 }
 
 sealed trait TSNil extends TensorShapeDenotation

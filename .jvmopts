@@ -1,3 +1,4 @@
+--add-modules=jdk.incubator.vector
 -Xms4g
 -Xmx4g
 -XX:+UseCompressedOops

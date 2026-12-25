@@ -36,9 +36,7 @@ sealed trait Shape extends Product with Serializable {
 }
 
 final case class #:[+H <: Dimension, +T <: Shape](head: H, tail: T) extends Shape {
-   override def toString: String = head match {
-      case _ => s"$head #: $tail"
-   }
+    override def toString: String = s"$head #: $tail" 
 }
 
 sealed trait SNil extends Shape

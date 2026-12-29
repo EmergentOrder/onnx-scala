@@ -19,7 +19,6 @@ ThisBuild / classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.ScalaLibr
 
 classLoaderLayeringStrategy := ClassLoaderLayeringStrategy.ScalaLibrary
 
-
 ThisBuild / javacOptions ++= Seq(
   "-Xlint:deprecation",
   "-Werror"
@@ -48,8 +47,8 @@ lazy val commonSettings = Seq(
     "-preview",
     "-experimental",
 //    "-release:27",
-    "-rewrite", //Needed for protobuf generation
-    "-language:unsafeNulls", //Needed for protobuf generation
+    "-rewrite",              // Needed for protobuf generation
+    "-language:unsafeNulls", // Needed for protobuf generation
     "-source:future-migration",
     "-Yimplicit-to-given",
     "-Wunused:all",
@@ -124,7 +123,7 @@ lazy val core = (projectMatrix in file("core"))
         case _ =>
            Seq(
 //             ("org.typelevel" %% "spire"       % spireVersion),
-             ("org.typelevel" %% "cats-effect" % "3.7.1"), // -5d10115"),
+             ("org.typelevel" %% "cats-effect" % "3.7.2"), // -5d10115"),
              ("org.typelevel" %% "cats-mtl"    % "1.7.0"),
              ("org.typelevel" %% "algebra"     % "2.13.0")
            )
@@ -137,7 +136,7 @@ lazy val backends = (projectMatrix in file("backends"))
    .dependsOn(core)
    .settings(
      commonSettings,
-     scalacOptions ++= Seq("-Werror"), //, "-language:strictEquality"), // , "-language:future"),
+     scalacOptions ++= Seq("-Werror"), // , "-language:strictEquality"), // , "-language:future"),
      name := "onnx-scala-backends",
      libraryDependencies ++= Seq(
        "org.typelevel"            %% "cats-effect-testing-scalatest" % "1.8.0" % Test,
